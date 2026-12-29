@@ -123,7 +123,7 @@ class HoudiniLauncher(SoftwareLauncher):
             # classic bootstrap.
             required_env = bootstrap.get_classic_startup_env()
             required_env[engine_env] = self.engine_name
-            required_env[context_env] = sgtk.context.serialize(self.context)
+            required_env[context_env] = self.context.serialize(use_json=True)
 
         if file_to_open:
             # If we have a file to open, add it to the end of the args so Houdini opens the file.
